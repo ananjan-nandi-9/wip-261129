@@ -1,11 +1,11 @@
 # Four-agent short story workshop
 
-Give an AI assistant a topic and this repository URL. It runs four subagents in sequence and returns an original short story of 500–700 words. This requires an assistant that can read this README and launch subagents.
+Give an AI assistant a topic and this repository URL. It runs four subagents in sequence and returns an original short story of 500–700 words. Use a session that can open the URL, launch independent subagents, and run them with the specified model and reasoning effort.
 
 ## Try it
 
 ```text
-Please run the agent system defined in the README at the URL below, using the inputs provided.
+Read the README at the URL below. Launch four separate subagents in order, one per role, using GPT-6.2 Sol with high reasoning effort for each. Follow the README’s handoffs and return only the title and final story.
 
 URL: https://github.com/dcx/wip-261129
 Topic: A bear
@@ -15,7 +15,7 @@ Replace “A bear” with your own topic. To inspect a completed run, read [The 
 
 ## Coordinator instructions
 
-Use the caller's topic throughout. Use a target length of 500–700 words unless the caller supplies another range. Launch four distinct subagents sequentially, each using GPT-6.2 Sol (`gpt-6.2-sol`) with high reasoning effort. If the model, reasoning setting, or subagent capability is unavailable, explain which is unavailable and ask the caller whether to use a substitute.
+Use the caller's topic throughout. Use a target length of 500–700 words unless the caller supplies another range. Launch four distinct subagents sequentially, each using GPT-6.2 Sol (`gpt-6.2-sol`) with high reasoning effort. Use the session’s delegation tool to launch Brainstorm as the first action after reading the recipe. If the tool is absent or a required setting is unsupported, identify the specific limitation. A single-assistant walkthrough is a separate exercise that the caller can request.
 
 Give each agent a fresh context containing the original topic, target length, its role instructions below, and its specified input. Wait for the full handoff before launching the next role. The example is for readers and should be excluded from agent contexts.
 
