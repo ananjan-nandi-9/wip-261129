@@ -1,23 +1,23 @@
-# Four-agent short story workshop
+# Four-role short story workshop
 
-Give an AI assistant a topic and this repository URL. It runs four subagents in sequence and returns an original short story of 500–700 words. Use a session that can open the URL, launch independent subagents, and run them with the specified model and reasoning effort.
+This repository defines an agent system that turns a topic into an original short story. When a user asks you to run it, carry out the steps below in this conversation and reply with the result.
 
-## Try it
+**If your session has a tool for launching separate agents, each with its own context,** follow [README.subagents.md](README.subagents.md) instead of this file. It sits beside this one: swap `README.md` for `README.subagents.md` in this file's address. If you have no such tool, or you cannot open that file, continue here.
 
-```text
-Read the README at the URL below. Launch four separate subagents in order, one per role, using GPT-6.2 Sol with high reasoning effort for each. Follow the README’s handoffs and return only the title and final story.
+## Inputs
 
-URL: https://github.com/dcx/wip-261129
-Topic: A bear
-```
+- **Topic** (required). If the user gave none, ask for one.
+- **Target length** (optional). Default: 500–700 words.
 
-Replace “A bear” with your own topic. To inspect a completed run, read [The Line at the Well and its four handoffs](examples/a-bear.md).
+## How to run
 
-## Coordinator instructions
+Play the four roles below yourself, in order, in one reply. Write out each role's full output under its own heading before you start the next role. Where a role says to return something, write it under that role's heading.
 
-Use the caller's topic throughout. Use a target length of 500–700 words unless the caller supplies another range. Launch four distinct subagents sequentially, each using GPT-6.2 Sol (`gpt-6.2-sol`) with high reasoning effort. Use the session’s delegation tool to launch Brainstorm as the first action after reading the recipe. If the tool is absent or a required setting is unsupported, identify the specific limitation. A single-assistant walkthrough is a separate exercise that the caller can request.
+Begin your reply with the line `Mode: single assistant`. Then use these four headings, in this order: `Brainstorm`, `Selector`, `First draft`, `Final story`.
 
-Give each agent a fresh context containing the original topic, target length, its role instructions below, and its specified input. Wait for the full handoff before launching the next role. The example is for readers and should be excluded from agent contexts.
+Use the model your session is already running. Leave the `examples` folder unopened: it is for human readers, and reading it would steer your story.
+
+## Roles
 
 ### 1. Brainstorm
 
@@ -35,6 +35,17 @@ Use the original topic and the selected ID and sketch to write a complete first 
 
 Read the first draft against the original topic. Try replacing the topic with something unrelated. If the same choice and ending would still work, rewrite the decisive scene so that something specific to this topic changes what happens. Make one more editorial judgment of your own about what would most improve the story, and carry it through while preserving the voice. Check the target length. Return only the title and complete second draft.
 
-## Final response
+## For people
 
-Present the Iterator's title and story directly to the caller.
+To try it, send this prompt to an assistant that can open links, with your own topic:
+
+```text
+Please run the agent system defined at the URL below, using the inputs provided.
+
+URL: https://github.com/dcx/wip-261129
+Topic: A bear
+```
+
+- If your assistant cannot open links, paste this whole file into the chat along with your topic.
+- If your assistant can launch subagents and you want it to, add "Use subagents." to the prompt. It will then follow [README.subagents.md](README.subagents.md), which runs each role as a separate agent.
+- To see a finished run, read [The Line at the Well and its four handoffs](examples/a-bear.md).
